@@ -38,60 +38,53 @@
     --radius-md: calc(var(--radius) * 0.8);
     --radius-lg: var(--radius);
     --radius-xl: calc(var(--radius) * 1.4);
-    --radius-2xl: calc(var(--radius) * 1.8);
-    --radius-3xl: calc(var(--radius) * 2.2);
-    --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* ============================================
-   🍃 LEAF SETTINGS — RETRO FOREST THEME 🍃
-   Inspired by the finest Geocities pages of '98
-   ============================================ */
+/* ─────────────────────────────────────────────
+   Game Boy DMG palette — desaturated sage
+   bg: #cdd9a8   panel: #beccaa   dark: #1e3010
+   border: #3a5020  shadow: 4px hard drop
+   ───────────────────────────────────────────── */
 
 :root {
-    --background:         oklch(0.09 0.03 145);
-    --foreground:         oklch(0.88 0.26 140);
-    --card:               oklch(0.13 0.05 145);
-    --card-foreground:    oklch(0.88 0.26 140);
-    --popover:            oklch(0.13 0.05 145);
-    --popover-foreground: oklch(0.88 0.26 140);
-    --primary:            oklch(0.75 0.28 140);
-    --primary-foreground: oklch(0.09 0.03 145);
-    --secondary:          oklch(0.19 0.07 145);
-    --secondary-foreground: oklch(0.88 0.26 140);
-    --muted:              oklch(0.19 0.07 145);
-    --muted-foreground:   oklch(0.62 0.17 140);
-    --accent:             oklch(0.86 0.19 88);   /* golden leaf */
-    --accent-foreground:  oklch(0.09 0.03 145);
-    --destructive:        oklch(0.62 0.22 27);
-    --border:             oklch(0.46 0.19 140);
-    --input:              oklch(0.19 0.07 145);
-    --ring:               oklch(0.75 0.28 140);
-    --radius:             0rem;                  /* sharp retro corners */
-    --sidebar:            oklch(0.13 0.05 145);
-    --sidebar-foreground: oklch(0.88 0.26 140);
-    --sidebar-primary:    oklch(0.75 0.28 140);
-    --sidebar-primary-foreground: oklch(0.09 0.03 145);
-    --sidebar-accent:     oklch(0.19 0.07 145);
-    --sidebar-accent-foreground: oklch(0.88 0.26 140);
-    --sidebar-border:     oklch(0.46 0.19 140);
-    --sidebar-ring:       oklch(0.75 0.28 140);
+    --background:           oklch(0.84 0.06 112);   /* pale sage screen          */
+    --foreground:           oklch(0.18 0.06 145);   /* near-black text           */
+    --card:                 oklch(0.79 0.06 112);   /* panel — slightly deeper   */
+    --card-foreground:      oklch(0.18 0.06 145);
+    --popover:              oklch(0.79 0.06 112);
+    --popover-foreground:   oklch(0.18 0.06 145);
+    --primary:              oklch(0.22 0.08 145);   /* dark green — buttons      */
+    --primary-foreground:   oklch(0.84 0.06 112);   /* pale text on dark         */
+    --secondary:            oklch(0.74 0.06 112);
+    --secondary-foreground: oklch(0.18 0.06 145);
+    --muted:                oklch(0.74 0.06 112);
+    --muted-foreground:     oklch(0.36 0.07 140);   /* mid green-gray            */
+    --accent:               oklch(0.22 0.08 145);   /* same dark green for accents */
+    --accent-foreground:    oklch(0.84 0.06 112);
+    --destructive:          oklch(0.42 0.16 27);
+    --border:               oklch(0.33 0.08 140);   /* border dark green         */
+    --input:                oklch(0.79 0.06 112);
+    --ring:                 oklch(0.22 0.08 145);
+    --radius:               0rem;                   /* sharp pixel corners       */
+    --sidebar:              oklch(0.79 0.06 112);
+    --sidebar-foreground:   oklch(0.18 0.06 145);
+    --sidebar-primary:      oklch(0.22 0.08 145);
+    --sidebar-primary-foreground: oklch(0.84 0.06 112);
+    --sidebar-accent:       oklch(0.74 0.06 112);
+    --sidebar-accent-foreground: oklch(0.18 0.06 145);
+    --sidebar-border:       oklch(0.33 0.08 140);
+    --sidebar-ring:         oklch(0.22 0.08 145);
 }
 
 /* ── Animations ──────────────────────────────── */
 
 @keyframes leafFall {
-  0%   { transform: translateY(-80px) rotate(0deg)   translateX(0px);   opacity: 1;   }
-  20%  { transform: translateY(20vh)  rotate(72deg)  translateX(40px);               }
-  40%  { transform: translateY(40vh)  rotate(144deg) translateX(-30px); opacity: 0.85;}
-  60%  { transform: translateY(60vh)  rotate(216deg) translateX(50px);               }
-  80%  { transform: translateY(80vh)  rotate(288deg) translateX(-20px);              }
-  100% { transform: translateY(115vh) rotate(360deg) translateX(10px);  opacity: 0;  }
-}
-
-@keyframes marquee {
-  from { transform: translateX(100vw); }
-  to   { transform: translateX(-100%); }
+  0%   { transform: translateY(-80px) rotate(0deg)   translateX(0px);  opacity: 0.6;  }
+  20%  { transform: translateY(20vh)  rotate(72deg)  translateX(35px);               }
+  40%  { transform: translateY(40vh)  rotate(144deg) translateX(-25px);              }
+  60%  { transform: translateY(60vh)  rotate(216deg) translateX(40px);               }
+  80%  { transform: translateY(80vh)  rotate(288deg) translateX(-15px);              }
+  100% { transform: translateY(115vh) rotate(360deg) translateX(8px);  opacity: 0;   }
 }
 
 @keyframes blink {
@@ -99,29 +92,17 @@
   50%, 100% { opacity: 0; }
 }
 
-@keyframes glow-pulse {
-  0%, 100% { text-shadow: 0 0 6px currentColor,  0 0 12px currentColor; }
-  50%       { text-shadow: 0 0 12px currentColor, 0 0 28px currentColor, 0 0 48px currentColor; }
-}
-
-@keyframes border-pulse {
-  0%, 100% { box-shadow: 0 0 4px oklch(0.75 0.28 140), inset 0 0 4px oklch(0.75 0.28 140 / 0.2); }
-  50%       { box-shadow: 0 0 12px oklch(0.75 0.28 140), 0 0 24px oklch(0.75 0.28 140 / 0.5), inset 0 0 8px oklch(0.75 0.28 140 / 0.3); }
-}
-
-@keyframes rainbow-border {
-  0%   { border-color: oklch(0.75 0.28 140); }
-  25%  { border-color: oklch(0.86 0.19 88); }
-  50%  { border-color: oklch(0.75 0.28 200); }
-  75%  { border-color: oklch(0.86 0.19 88); }
-  100% { border-color: oklch(0.75 0.28 140); }
-}
-
-/* ── Base styles ─────────────────────────────── */
+/* ── Base ────────────────────────────────────── */
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
+    cursor: url('/cursor.svg') 0 0, auto;
+  }
+
+  /* buttons / links keep the pointer feel */
+  button, a, [role="button"], [role="tab"], select {
+    cursor: url('/cursor.svg') 0 0, pointer;
   }
 
   html {
@@ -131,32 +112,145 @@
 
   body {
     @apply bg-background text-foreground;
-    /* Tiled dark leaf-pattern via subtle gradient */
-    background-image:
-      radial-gradient(ellipse at 20% 50%, oklch(0.14 0.06 145 / 0.6) 0%, transparent 60%),
-      radial-gradient(ellipse at 80% 20%, oklch(0.12 0.05 145 / 0.5) 0%, transparent 50%);
-  }
-
-  /* CRT scanlines overlay */
-  body::after {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background: repeating-linear-gradient(
-      0deg,
-      transparent,
-      transparent 3px,
-      oklch(0 0 0 / 0.08) 3px,
-      oklch(0 0 0 / 0.08) 4px
-    );
-    pointer-events: none;
-    z-index: 9999;
   }
 
   h1, h2, h3, h4 {
     font-family: 'Press Start 2P', monospace;
     line-height: 1.6;
   }
+}
+
+/* ── GB dialog-box card style ────────────────── */
+/* Hard 4px drop-shadow — no blur — the key trick */
+
+.card {
+  border: 3px solid oklch(0.22 0.08 145) !important;
+  box-shadow: 4px 4px 0 oklch(0.22 0.08 145) !important;
+  margin-bottom: 6px;  /* room for shadow */
+}
+
+/* Dark header strip on cards — like the reference site */
+[class*="CardHeader"] {
+  background: oklch(0.22 0.08 145) !important;
+  padding: 10px 16px !important;
+}
+
+[class*="CardTitle"] {
+  font-family: 'Press Start 2P', monospace !important;
+  font-size: 0.55rem !important;
+  color: oklch(0.84 0.06 112) !important;  /* pale on dark header */
+}
+
+[class*="CardContent"] {
+  padding-top: 16px !important;
+}
+
+/* ── Win95-style tabs ────────────────────────── */
+
+[role="tablist"] {
+  background: transparent !important;
+  gap: 3px !important;
+  border-bottom: 2px solid oklch(0.33 0.08 140) !important;
+  padding-bottom: 0 !important;
+  align-items: flex-end !important;
+}
+
+[data-slot="tabs-trigger"] {
+  font-family: 'Press Start 2P', monospace !important;
+  font-size: 0.38rem !important;
+  background: oklch(0.74 0.06 112) !important;
+  color: oklch(0.40 0.06 140) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 5px 10px 6px !important;
+  margin-bottom: 0 !important;
+  position: relative;
+  /* Win95 bevel: light top+left, dark bottom+right */
+  border-top: 2px solid oklch(0.92 0.04 112) !important;
+  border-left: 2px solid oklch(0.92 0.04 112) !important;
+  border-right: 2px solid oklch(0.28 0.08 140) !important;
+  border-bottom: 2px solid oklch(0.33 0.08 140) !important;
+}
+
+[data-slot="tabs-trigger"][aria-selected="true"],
+[data-slot="tabs-trigger"][data-active] {
+  background: oklch(0.84 0.06 112) !important; /* matches page bg — merges with content */
+  color: oklch(0.18 0.06 145) !important;
+  padding: 6px 10px 8px !important;            /* taller = raised above siblings */
+  margin-bottom: -2px !important;              /* overlap the tablist border */
+  border-top: 2px solid oklch(0.92 0.04 112) !important;
+  border-left: 2px solid oklch(0.92 0.04 112) !important;
+  border-right: 2px solid oklch(0.28 0.08 140) !important;
+  border-bottom: 2px solid oklch(0.84 0.06 112) !important; /* invisible — blends in */
+  z-index: 1;
+}
+
+/* ── Buttons ─────────────────────────────────── */
+
+button {
+  font-family: 'Press Start 2P', monospace !important;
+  font-size: 0.46rem !important;
+  letter-spacing: 0.03em;
+}
+
+button:not([data-state]):not(:disabled) {
+  border: 2px solid oklch(0.22 0.08 145) !important;
+  box-shadow: 3px 3px 0 oklch(0.22 0.08 145) !important;
+  transition: none !important;
+}
+
+button:not([data-state]):not(:disabled):active {
+  box-shadow: none !important;
+  translate: 3px 3px;
+}
+
+/* ── Labels ──────────────────────────────────── */
+
+label {
+  font-family: 'Press Start 2P', monospace !important;
+  font-size: 0.40rem !important;
+}
+
+/* ── Inputs ──────────────────────────────────── */
+
+input, select {
+  font-family: 'VT323', monospace !important;
+  font-size: 1.1rem !important;
+  border: 2px solid oklch(0.33 0.08 140) !important;
+  box-shadow: 2px 2px 0 oklch(0.33 0.08 140) !important;
+  background: oklch(0.84 0.06 112) !important;
+}
+
+/* ── Radio buttons ───────────────────────────── */
+
+.radio-option {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  cursor: url('/cursor.svg') 0 0, pointer;
+  font-family: 'VT323', monospace;
+  font-size: 1.1rem;
+  color: oklch(0.18 0.06 145);
+  user-select: none;
+}
+
+.radio-option input[type="radio"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 11px;
+  height: 11px;
+  border: 2px solid oklch(0.33 0.08 140);
+  border-radius: 50%;
+  background: oklch(0.84 0.06 112);
+  cursor: url('/cursor.svg') 0 0, pointer;
+  flex-shrink: 0;
+  margin: 0;
+}
+
+.radio-option input[type="radio"]:checked {
+  border-color: oklch(0.22 0.08 145);
+  background: oklch(0.22 0.08 145);
+  box-shadow: inset 0 0 0 2px oklch(0.84 0.06 112);
 }
 
 /* ── Falling leaves ──────────────────────────── */
@@ -173,119 +267,17 @@
   position: absolute;
   top: -80px;
   animation: leafFall linear infinite;
-  filter: drop-shadow(0 0 4px oklch(0.75 0.28 140 / 0.6));
+  filter: brightness(0.55) saturate(0.6);
   will-change: transform;
 }
 
-/* ── Marquee ─────────────────────────────────── */
-
-.marquee-track {
-  overflow: hidden;
-  white-space: nowrap;
-  border-top: 2px solid oklch(0.46 0.19 140);
-  border-bottom: 2px solid oklch(0.46 0.19 140);
-  background: oklch(0.11 0.04 145);
-  padding: 0.25rem 0;
-}
-
-.marquee-inner {
-  display: inline-block;
-  animation: marquee 28s linear infinite;
-  font-family: 'Press Start 2P', monospace;
-  font-size: 0.55rem;
-  color: oklch(0.86 0.19 88); /* gold */
-  text-shadow: 0 0 8px oklch(0.86 0.19 88);
-  letter-spacing: 0.05em;
-}
-
-/* ── Retro card / border glow ────────────────── */
-
-.card {
-  animation: border-pulse 4s ease-in-out infinite;
-  border-width: 2px !important;
-}
-
-/* ── Blink utility ───────────────────────────── */
+/* ── Blink ───────────────────────────────────── */
 
 .blink {
   animation: blink 1s step-start infinite;
 }
 
-/* ── Neon glow on primary text ───────────────── */
-
-.neon-text {
-  animation: glow-pulse 3s ease-in-out infinite;
-}
-
-/* ── Retro badge overrides ───────────────────── */
-
-.badge-retro-connected {
-  background: oklch(0.75 0.28 140) !important;
-  color: oklch(0.09 0.03 145) !important;
-  font-family: 'Press Start 2P', monospace !important;
-  font-size: 0.45rem !important;
-  animation: glow-pulse 2s ease-in-out infinite;
-}
-
-/* ── Visitor counter ─────────────────────────── */
-
-.visitor-counter {
-  font-family: 'Press Start 2P', monospace;
-  font-size: 0.5rem;
-  color: oklch(0.86 0.19 88);
-  text-shadow: 0 0 8px oklch(0.86 0.19 88);
-  text-align: center;
-  padding: 1rem;
-  border-top: 2px dashed oklch(0.46 0.19 140);
-  letter-spacing: 0.05em;
-}
-
-/* ── Input / select retro ────────────────────── */
-
-input, select, [role="combobox"] {
-  font-family: 'VT323', monospace !important;
-  font-size: 1.1rem !important;
-}
-
-/* ── Button retro glow ───────────────────────── */
-
-button {
-  font-family: 'Press Start 2P', monospace !important;
-  font-size: 0.5rem !important;
-  letter-spacing: 0.05em;
-  transition: box-shadow 0.15s, background 0.15s !important;
-}
-
-button:not(:disabled):hover {
-  box-shadow: 0 0 10px oklch(0.75 0.28 140), 0 0 20px oklch(0.75 0.28 140 / 0.5) !important;
-}
-
-/* ── Tab trigger retro ───────────────────────── */
-
-[role="tab"] {
-  font-family: 'Press Start 2P', monospace !important;
-  font-size: 0.42rem !important;
-}
-
-/* ── Label retro ─────────────────────────────── */
-
-label {
-  font-family: 'Press Start 2P', monospace !important;
-  font-size: 0.45rem !important;
-  color: oklch(0.86 0.19 88) !important;
-}
-
-/* ── CardTitle retro ─────────────────────────── */
-
-[class*="CardTitle"] {
-  font-family: 'Press Start 2P', monospace !important;
-  font-size: 0.65rem !important;
-  color: oklch(0.75 0.28 140) !important;
-  text-shadow: 0 0 10px oklch(0.75 0.28 140 / 0.8);
-}
-
 /* ── Scrollbar ───────────────────────────────── */
 
-::-webkit-scrollbar { width: 8px; background: oklch(0.09 0.03 145); }
-::-webkit-scrollbar-thumb { background: oklch(0.46 0.19 140); }
-::-webkit-scrollbar-thumb:hover { background: oklch(0.75 0.28 140); }
+::-webkit-scrollbar       { width: 8px; background: oklch(0.79 0.06 112); }
+::-webkit-scrollbar-thumb { background: oklch(0.33 0.08 140); border: 2px solid oklch(0.22 0.08 145); }

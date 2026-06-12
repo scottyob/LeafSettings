@@ -1,5 +1,5 @@
 import type { LeafSettings, PartialSettings } from '@/settings/types'
-import { BoolRow } from '@/components/SettingRow'
+import { RadioRow } from '@/components/SettingRow'
 import { Separator } from '@/components/ui/separator'
 
 interface Props {
@@ -10,67 +10,60 @@ interface Props {
 export function UnitsSection({ settings, onChange }: Props) {
   return (
     <div className="space-y-0">
-      <BoolRow
+      <RadioRow
         id="units_climb"
         label="Climb rate"
-        falseLabel="m/s"
-        trueLabel="fpm"
         value={settings.units_climb}
-        onChange={(v) => onChange({ units_climb: v })}
+        options={[{ value: false, label: 'm/s' }, { value: true, label: 'fpm' }]}
+        onChange={(v) => onChange({ units_climb: v as boolean })}
       />
       <Separator />
-      <BoolRow
+      <RadioRow
         id="units_alt"
         label="Altitude"
-        falseLabel="metres"
-        trueLabel="feet"
         value={settings.units_alt}
-        onChange={(v) => onChange({ units_alt: v })}
+        options={[{ value: false, label: 'metres' }, { value: true, label: 'feet' }]}
+        onChange={(v) => onChange({ units_alt: v as boolean })}
       />
       <Separator />
-      <BoolRow
+      <RadioRow
         id="units_temp"
         label="Temperature"
-        falseLabel="°C"
-        trueLabel="°F"
         value={settings.units_temp}
-        onChange={(v) => onChange({ units_temp: v })}
+        options={[{ value: false, label: '°C' }, { value: true, label: '°F' }]}
+        onChange={(v) => onChange({ units_temp: v as boolean })}
       />
       <Separator />
-      <BoolRow
+      <RadioRow
         id="units_speed"
         label="Speed"
-        falseLabel="km/h"
-        trueLabel="mph"
         value={settings.units_speed}
-        onChange={(v) => onChange({ units_speed: v })}
+        options={[{ value: false, label: 'km/h' }, { value: true, label: 'mph' }]}
+        onChange={(v) => onChange({ units_speed: v as boolean })}
       />
       <Separator />
-      <BoolRow
+      <RadioRow
         id="units_heading"
         label="Heading"
-        falseLabel="Degrees (e.g. 342°)"
-        trueLabel="Cardinal (e.g. NNW)"
         value={settings.units_heading}
-        onChange={(v) => onChange({ units_heading: v })}
+        options={[{ value: false, label: 'Degrees (e.g. 342°)' }, { value: true, label: 'Cardinal (e.g. NNW)' }]}
+        onChange={(v) => onChange({ units_heading: v as boolean })}
       />
       <Separator />
-      <BoolRow
+      <RadioRow
         id="units_distance"
         label="Distance"
-        falseLabel="km / m"
-        trueLabel="miles / ft"
         value={settings.units_distance}
-        onChange={(v) => onChange({ units_distance: v })}
+        options={[{ value: false, label: 'km / m' }, { value: true, label: 'miles / ft' }]}
+        onChange={(v) => onChange({ units_distance: v as boolean })}
       />
       <Separator />
-      <BoolRow
+      <RadioRow
         id="units_hours"
         label="Time format"
-        falseLabel="24-hour"
-        trueLabel="12-hour"
         value={settings.units_hours}
-        onChange={(v) => onChange({ units_hours: v })}
+        options={[{ value: false, label: '24-hour' }, { value: true, label: '12-hour' }]}
+        onChange={(v) => onChange({ units_hours: v as boolean })}
       />
     </div>
   )

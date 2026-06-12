@@ -104,11 +104,6 @@ export function SettingsForm({ settings, isLoading, onApply }: Props) {
             >
               {isLoading ? 'Saving…' : 'Apply Settings'}
             </Button>
-            {settings.macAddress && (
-              <p className="text-xs text-muted-foreground ml-auto self-center">
-                MAC: {settings.macAddress}
-              </p>
-            )}
           </div>
           {hasChanges && (
             <p className="text-xs text-muted-foreground mt-2">

@@ -1,6 +1,6 @@
 import type { LeafSettings, PartialSettings } from '@/settings/types'
 import { SINK_ALARM_MS, SINK_ALARM_FPM } from '@/settings/types'
-import { BoolRow, SelectRow, NumberRow } from '@/components/SettingRow'
+import { BoolRow, RadioRow, SelectRow, NumberRow } from '@/components/SettingRow'
 import { Separator } from '@/components/ui/separator'
 
 interface Props {
@@ -18,16 +18,13 @@ export function VarioSection({ settings, onChange }: Props) {
 
   return (
     <div className="space-y-0">
-      <SelectRow
+      <RadioRow
         id="vario_sinkAlarm_units"
         label="Sink alarm units"
         description="Change units before changing the threshold"
-        value={settings.vario_sinkAlarm_units ? 1 : 0}
-        options={[
-          { value: 0, label: 'm/s' },
-          { value: 1, label: 'fpm' },
-        ]}
-        onChange={(v) => onChange({ vario_sinkAlarm_units: Boolean(v) })}
+        value={settings.vario_sinkAlarm_units}
+        options={[{ value: false, label: 'm/s' }, { value: true, label: 'fpm' }]}
+        onChange={(v) => onChange({ vario_sinkAlarm_units: v as boolean })}
       />
       <Separator />
       <SelectRow
@@ -92,13 +89,12 @@ export function VarioSection({ settings, onChange }: Props) {
         onChange={(v) => onChange({ vario_quietMode: v })}
       />
       <Separator />
-      <BoolRow
+      <RadioRow
         id="vario_tones"
         label="Musical tones"
-        falseLabel="Linear pitch"
-        trueLabel="Musical scale"
         value={settings.vario_tones}
-        onChange={(v) => onChange({ vario_tones: v })}
+        options={[{ value: false, label: 'Linear pitch' }, { value: true, label: 'Musical scale' }]}
+        onChange={(v) => onChange({ vario_tones: v as boolean })}
       />
       <Separator />
       <SelectRow

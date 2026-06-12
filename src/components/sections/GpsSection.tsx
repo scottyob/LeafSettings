@@ -1,5 +1,5 @@
 import type { LeafSettings, PartialSettings } from '@/settings/types'
-import { BoolRow, SelectRow } from '@/components/SettingRow'
+import { BoolRow, RadioRow, SelectRow } from '@/components/SettingRow'
 import { Separator } from '@/components/ui/separator'
 
 interface Props {
@@ -22,13 +22,12 @@ export function GpsSection({ settings, onChange }: Props) {
         onChange={(v) => onChange({ gpsMode: Number(v) })}
       />
       <Separator />
-      <BoolRow
+      <RadioRow
         id="distanceFlownType"
         label="Distance type"
-        falseLabel="XC (straight-line)"
-        trueLabel="Path (odometer)"
         value={settings.distanceFlownType}
-        onChange={(v) => onChange({ distanceFlownType: v })}
+        options={[{ value: false, label: 'XC (straight-line)' }, { value: true, label: 'Path (odometer)' }]}
+        onChange={(v) => onChange({ distanceFlownType: v as boolean })}
       />
       <Separator />
       <BoolRow
@@ -54,15 +53,12 @@ export function GpsSection({ settings, onChange }: Props) {
         onChange={(v) => onChange({ log_autoStop: v })}
       />
       <Separator />
-      <SelectRow
+      <RadioRow
         id="log_format"
         label="Log format"
         value={settings.log_format}
-        options={[
-          { value: 0, label: 'IGC' },
-          { value: 1, label: 'KML' },
-        ]}
-        onChange={(v) => onChange({ log_format: Number(v) })}
+        options={[{ value: 0, label: 'IGC' }, { value: 1, label: 'KML' }]}
+        onChange={(v) => onChange({ log_format: v as number })}
       />
     </div>
   )

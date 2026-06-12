@@ -111,6 +111,44 @@ export function TextRow({ id, label, description, value, placeholder, onChange }
   )
 }
 
+interface RadioOption {
+  value: boolean | number | string
+  label: string
+}
+
+interface RadioRowProps {
+  id: string
+  label: string
+  description?: string
+  value: boolean | number | string
+  options: [RadioOption, RadioOption, ...RadioOption[]]
+  onChange: (v: boolean | number | string) => void
+}
+
+export function RadioRow({ id, label, description, value, options, onChange }: RadioRowProps) {
+  return (
+    <div className="flex items-center justify-between py-2">
+      <div className="flex-1 min-w-0 pr-4">
+        <Label className="font-medium">{label}</Label>
+        {description && <p className="text-xs text-muted-foreground mt-0.5">{description}</p>}
+      </div>
+      <div className="flex gap-3 items-center">
+        {options.map((opt) => (
+          <label key={String(opt.value)} className="radio-option">
+            <input
+              type="radio"
+              name={id}
+              checked={value == opt.value}
+              onChange={() => onChange(opt.value)}
+            />
+            <span>{opt.label}</span>
+          </label>
+        ))}
+      </div>
+    </div>
+  )
+}
+
 interface NumberRowProps {
   id: string
   label: string
