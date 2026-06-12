@@ -68,7 +68,9 @@ export function SelectRow({ id, label, description, value, options, onChange, nu
         onValueChange={(v: string | null) => { if (v !== null) onChange(numeric ? Number(v) : v) }}
       >
         <SelectTrigger id={id} className="w-40">
-          <SelectValue />
+          <SelectValue>
+            {(v: string) => options.find(o => String(o.value) === v)?.label ?? v}
+          </SelectValue>
         </SelectTrigger>
         <SelectContent>
           {options.map((o) => (
@@ -133,17 +135,33 @@ export function RadioRow({ id, label, description, value, options, onChange }: R
         {description && <p className="text-xs text-muted-foreground mt-0.5">{description}</p>}
       </div>
       <div className="flex gap-3 items-center">
-        {options.map((opt) => (
-          <label key={String(opt.value)} className="radio-option">
-            <input
-              type="radio"
-              name={id}
-              checked={value == opt.value}
-              onChange={() => onChange(opt.value)}
-            />
-            <span>{opt.label}</span>
-          </label>
-        ))}
+        {options.map((opt) => {
+          const selected = value == opt.value
+          return (
+            <label key={String(opt.value)} className="radio-option">
+              <span
+                style={{
+                  display: 'inline-block',
+                  width: '11px',
+                  height: '11px',
+                  borderRadius: '50%',
+                  border: `2px solid oklch(${selected ? '0.22 0.08 145' : '0.33 0.08 140'})`,
+                  background: selected ? 'oklch(0.22 0.08 145)' : 'oklch(0.84 0.06 112)',
+                  boxShadow: selected ? 'inset 0 0 0 2px oklch(0.84 0.06 112)' : 'none',
+                  flexShrink: 0,
+                }}
+              />
+              <input
+                type="radio"
+                name={id}
+                checked={selected}
+                onChange={() => onChange(opt.value)}
+                style={{ display: 'none' }}
+              />
+              <span>{opt.label}</span>
+            </label>
+          )
+        })}
       </div>
     </div>
   )
