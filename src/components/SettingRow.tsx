@@ -1,0 +1,146 @@
+import type { ChangeEvent } from 'react'
+import { Label } from '@/components/ui/label'
+import { Switch } from '@/components/ui/switch'
+import { Input } from '@/components/ui/input'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
+
+interface BoolRowProps {
+  id: string
+  label: string
+  description?: string
+  falseLabel?: string
+  trueLabel?: string
+  value: boolean
+  onChange: (v: boolean) => void
+}
+
+export function BoolRow({ id, label, description, falseLabel, trueLabel, value, onChange }: BoolRowProps) {
+  return (
+    <div className="flex items-center justify-between py-2">
+      <div className="flex-1 min-w-0 pr-4">
+        <Label htmlFor={id} className="font-medium cursor-pointer">
+          {label}
+        </Label>
+        {description && <p className="text-xs text-muted-foreground mt-0.5">{description}</p>}
+        {(falseLabel || trueLabel) && (
+          <p className="text-xs text-muted-foreground mt-0.5">
+            Off: {falseLabel} · On: {trueLabel}
+          </p>
+        )}
+      </div>
+      <Switch id={id} checked={value} onCheckedChange={onChange} />
+    </div>
+  )
+}
+
+interface SelectOption {
+  value: string | number
+  label: string
+}
+
+interface SelectRowProps {
+  id: string
+  label: string
+  description?: string
+  value: number | string
+  options: SelectOption[]
+  onChange: (v: number | string) => void
+  numeric?: boolean
+}
+
+export function SelectRow({ id, label, description, value, options, onChange, numeric = true }: SelectRowProps) {
+  return (
+    <div className="flex items-center justify-between py-2">
+      <div className="flex-1 min-w-0 pr-4">
+        <Label htmlFor={id} className="font-medium">
+          {label}
+        </Label>
+        {description && <p className="text-xs text-muted-foreground mt-0.5">{description}</p>}
+      </div>
+      <Select
+        value={String(value)}
+        onValueChange={(v: string | null) => { if (v !== null) onChange(numeric ? Number(v) : v) }}
+      >
+        <SelectTrigger id={id} className="w-40">
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent>
+          {options.map((o) => (
+            <SelectItem key={String(o.value)} value={String(o.value)}>
+              {o.label}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+    </div>
+  )
+}
+
+interface TextRowProps {
+  id: string
+  label: string
+  description?: string
+  value: string
+  placeholder?: string
+  onChange: (v: string) => void
+}
+
+export function TextRow({ id, label, description, value, placeholder, onChange }: TextRowProps) {
+  return (
+    <div className="flex items-center justify-between py-2">
+      <div className="flex-1 min-w-0 pr-4">
+        <Label htmlFor={id} className="font-medium">
+          {label}
+        </Label>
+        {description && <p className="text-xs text-muted-foreground mt-0.5">{description}</p>}
+      </div>
+      <Input
+        id={id}
+        className="w-48"
+        value={value}
+        placeholder={placeholder}
+        onChange={(e: ChangeEvent<HTMLInputElement>) => onChange(e.target.value)}
+      />
+    </div>
+  )
+}
+
+interface NumberRowProps {
+  id: string
+  label: string
+  description?: string
+  value: number
+  min?: number
+  max?: number
+  step?: number
+  onChange: (v: number) => void
+}
+
+export function NumberRow({ id, label, description, value, min, max, step = 1, onChange }: NumberRowProps) {
+  return (
+    <div className="flex items-center justify-between py-2">
+      <div className="flex-1 min-w-0 pr-4">
+        <Label htmlFor={id} className="font-medium">
+          {label}
+        </Label>
+        {description && <p className="text-xs text-muted-foreground mt-0.5">{description}</p>}
+      </div>
+      <Input
+        id={id}
+        type="number"
+        className="w-32"
+        value={value}
+        min={min}
+        max={max}
+        step={step}
+        onChange={(e: ChangeEvent<HTMLInputElement>) => onChange(Number(e.target.value))}
+      />
+    </div>
+  )
+}
