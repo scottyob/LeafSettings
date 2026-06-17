@@ -81,8 +81,8 @@ export class LeafBle {
       this.emit({ type: 'error', message: 'Read timed out — try again' })
     }, 15000)
     const bytes = new TextEncoder().encode(JSON.stringify(obj))
-    await this.cmdChar.writeValueWithoutResponse(bytes)
-    console.log('[BLE] writeValueWithoutResponse resolved')
+    await this.cmdChar.writeValueWithResponse(bytes)
+    console.log('[BLE] writeValueWithResponse resolved')
   }
 
   private handleNotification = (event: Event) => {
@@ -104,7 +104,7 @@ export class LeafBle {
     if (flag !== CHUNK_FINAL) {
       // ACK each non-final chunk so the device sends the next one
       const ack = new TextEncoder().encode(JSON.stringify({ op: 'ack' }))
-      this.cmdChar!.writeValueWithoutResponse(ack)
+      this.cmdChar!.writeValueWithResponse(ack)
         .then(() => console.log(`[BLE] ack sent for chunk #${this.chunkCount}`))
         .catch((e: unknown) => console.error('[BLE] ack failed:', e))
     }
